@@ -1,0 +1,290 @@
+/* ============================================================================
+   mocha — Catppuccin Mocha theme for SearXNG
+   ----------------------------------------------------------------------------
+   Loaded AFTER the simple theme's compiled CSS (see templates/mocha/base.html).
+   Strategy:
+     1. Redefine every --color-* custom property the simple theme uses.
+        Equal-specificity selectors (:root / html.theme-auto / html.theme-dark)
+        win by cascade order, so Mocha applies regardless of simple_style.
+     2. A thin polish layer: fonts, radii, focus rings, scrollbar, selection.
+   Palette: https://catppuccin.com/palette/mocha/ (base #1e1e2e, text #cdd6f4,
+   blue #89b4fa, mauve #cba6f7, green #a6e3a1, red #f38ba8, yellow #f9e2af)
+   ========================================================================== */
+
+:root,
+:root.theme-auto,
+:root.theme-dark,
+:root.theme-light,
+:root.theme-black,
+:root.theme-gray {
+  color-scheme: dark;
+
+  /* -- base ------------------------------------------------------------ */
+  --color-base-font: #cdd6f4;                 /* text        */
+  --color-base-font-rgb: 205, 214, 244;
+  --color-base-background: #1e1e2e;           /* base        */
+  --color-base-background-mobile: #1e1e2e;
+  --color-header-background: #181825;         /* mantle      */
+  --color-header-border: #313244;             /* surface0    */
+  --color-footer-background: #11111b;         /* crust       */
+  --color-footer-border: #313244;
+
+  /* -- links & urls ------------------------------------------------------ */
+  --color-url-font: #89b4fa;                  /* blue        */
+  --color-url-visited-font: #b4befe;          /* lavender    */
+  --color-result-link-font: #89b4fa;
+  --color-result-link-visited-font: #b4befe;
+  --color-result-link-font-highlight: #f9e2af; /* yellow     */
+  --color-result-url-font: #a6adc8;           /* subtext0    */
+  --color-result-publishdate-font: #7f849c;   /* overlay1    */
+  --color-result-engines-font: #7f849c;
+  --color-result-search-url-font: #cdd6f4;
+  --color-result-search-url-border: #313244;
+
+  /* -- results ----------------------------------------------------------- */
+  --color-result-background: #1e1e2e;
+  --color-result-border: #313244;
+  --color-result-description-highlight-font: #f9e2af;
+  --color-result-vim-arrow: #89b4fa;
+  --color-result-vim-selected: #313244;
+  --color-result-image-background: #11111b;
+  --color-result-image-span-font: #cdd6f4;
+  --color-result-image-span-font-selected: #f5e0dc; /* rosewater */
+  --color-result-detail-background: #181825;
+  --color-result-detail-font: #cdd6f4;
+  --color-result-detail-hr: #313244;
+  --color-result-detail-label-font: #7f849c;
+  --color-result-detail-link: #89b4fa;
+  --color-result-detail-loader-border: #313244;
+  --color-result-detail-loader-borderleft: #89b4fa;
+  --color-result-keyvalue-table: #313244;
+  --color-result-keyvalue-odd: #1e1e2e;
+  --color-result-keyvalue-even: #181825;
+  --color-result-keyvalue-col-table: #7f849c;
+
+  /* -- search box & autocomplete ----------------------------------------- */
+  --color-search-background: #11111b;         /* crust — darker than the mantle header */
+  --color-search-background-hover: #313244;
+  --color-search-border: #45475a;             /* surface1    */
+  --color-search-font: #cdd6f4;
+  --color-search-shadow: 0 2px 10px rgba(17, 17, 27, 0.5);
+  --color-autocomplete-background: #181825;
+  --color-autocomplete-background-hover: #313244;
+  --color-autocomplete-border: #313244;
+  --color-autocomplete-font: #cdd6f4;
+  --color-autocomplete-shadow: 0 8px 24px rgba(17, 17, 27, 0.6);
+
+  /* -- categories / tabs -------------------------------------------------- */
+  --color-categories-item-selected: #cba6f7;  /* mauve       */
+  --color-categories-item-selected-font: #cba6f7;  /* mauve — active tab text (underline style, no fill) */
+  --color-categories-item-border-selected: #cba6f7;
+
+  /* -- buttons ------------------------------------------------------------ */
+  --color-btn-background: #89b4fa;
+  --color-btn-font: #11111b;
+  --color-show-btn-background: #313244;
+  --color-show-btn-font: #cdd6f4;
+
+  /* -- answers, infoboxes, sidebar ---------------------------------------- */
+  --color-answer-background: #181825;
+  --color-answer-font: #cdd6f4;
+  --color-sidebar-background: #181825;
+  --color-sidebar-border: #313244;
+  --color-sidebar-font: #cdd6f4;
+
+  /* -- toolkit (preferences, dialogs, tooltips) --------------------------- */
+  --color-toolkit-dialog-background: #181825;
+  --color-toolkit-dialog-border: #313244;
+  --color-toolkit-engine-tooltip-background: #181825;
+  --color-toolkit-engine-tooltip-border: #313244;
+  --color-toolkit-input-text-font: #cdd6f4;
+  --color-toolkit-kbd-background: #11111b;
+  --color-toolkit-kbd-font: #cdd6f4;
+  --color-toolkit-loader-border: #313244;
+  --color-toolkit-loader-borderleft: #cba6f7;
+  --color-toolkit-select-background: #11111b;
+  --color-toolkit-select-background-hover: #313244;
+  --color-toolkit-select-border: #313244;
+  --color-toolkit-tabs-label-border: #313244;
+  --color-toolkit-tabs-section-border: #313244;
+  --color-toolkit-badge-background: #313244;
+  --color-toolkit-badge-font: #cdd6f4;
+  --color-toolkit-checkbox-input-border: #45475a;
+  --color-toolkit-checkbox-label-background: #181825;
+  --color-toolkit-checkbox-label-border: #313244;
+  --color-toolkit-checkbox-onoff-off-background: #313244;
+  --color-toolkit-checkbox-onoff-off-mark-background: #11111b;
+  --color-toolkit-checkbox-onoff-off-mark-color: #cdd6f4;
+  --color-toolkit-checkbox-onoff-on-background: #a6e3a1;   /* green  */
+  --color-toolkit-checkbox-onoff-on-mark-background: #11111b;
+  --color-toolkit-checkbox-onoff-on-mark-color: #11111b;
+
+  /* -- settings tables ----------------------------------------------------- */
+  --color-settings-engine-description-font: #a6adc8;       /* subtext0 */
+  --color-settings-return-font: #89b4fa;
+  --color-settings-table-group-background: #181825;
+  --color-settings-tr-hover: #181825;
+
+  /* -- code blocks ---------------------------------------------------------- */
+  --color-doc-code: #cdd6f4;
+  --color-doc-code-background: #11111b;
+  --color-line-number: #6c7086;               /* overlay0    */
+
+  /* -- status colors --------------------------------------------------------- */
+  --color-error: #f38ba8;                     /* red         */
+  --color-error-background: rgba(243, 139, 168, 0.15);
+  --color-success: #a6e3a1;                   /* green       */
+  --color-success-background: rgba(166, 227, 161, 0.15);
+  --color-warning: #f9e2af;                   /* yellow      */
+  --color-warning-background: rgba(249, 226, 175, 0.15);
+
+  /* -- misc ------------------------------------------------------------------- */
+  --color-favicon-background-color: #313244;
+  --color-favicon-border-color: #45475a;
+  --color-backtotop-background: #181825;
+  --color-backtotop-border: #313244;
+  --color-backtotop-font: #cdd6f4;
+  --color-image-resolution-background: rgba(17, 17, 27, 0.75);
+  --color-image-resolution-font: #cdd6f4;
+  --color-loading-indicator: #cba6f7;
+  --color-loading-indicator-gap: #1e1e2e;
+  --color-bar-chart-primary: #89b4fa;
+  --color-bar-chart-secondary: #cba6f7;
+}
+
+/* ============================================================================
+   Polish layer
+   ========================================================================== */
+
+/* Typography ---------------------------------------------------------------- */
+body,
+#q,
+input,
+select,
+textarea,
+button {
+  font-family: "Inter", "SF Pro Text", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+code,
+pre,
+kbd,
+.code {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "FiraCode Nerd Font",
+    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Softer headings on the index page */
+.index .title h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #cdd6f4;
+}
+
+/* Rounded corners ------------------------------------------------------------ */
+.search_box,
+.autocomplete {
+  border-radius: 12px;
+}
+
+.autocomplete {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: 0 8px 24px rgba(17, 17, 27, 0.6);
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+.dialog-error,
+#answers,
+#infoboxes,
+#suggestions,
+#corrections,
+kbd,
+code,
+pre,
+#backToTop,
+.sidebar-collapsible,
+.image_result img,
+.result img {
+  border-radius: 10px;
+}
+
+/* Hide thumbnails on web results (distraction-free); video length badge goes with it */
+.result a.thumbnail_link,
+.result a.thumbnail_link img.thumbnail,
+.result a.thumbnail_link .thumbnail_length {
+  display: none !important;
+}
+
+/* Square clear button inside the search box */
+#clear_search {
+  border-radius: 0;
+}
+
+.result-images img {
+  border-radius: 10px;
+}
+
+/* Focus & selection ------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid #89b4fa;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #89b4fa;
+  color: #11111b;
+}
+
+/* Scrollbar ---------------------------------------------------------------------- */
+html {
+  scrollbar-color: #45475a #1e1e2e;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #45475a;
+  border-radius: 8px;
+  border: 2px solid #1e1e2e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #585b70;
+}
+
+/* Subtle hover lift on result cards (image results & detail views) ---------------- */
+.result:hover img {
+  filter: brightness(1.05);
+}
+
+/* Catppuccin accents for elements the vars don't reach ----------------------------- */
+#search_logo svg,
+#links_on_top a {
+  opacity: 0.9;
+}
+
+#links_on_top a:hover {
+  opacity: 1;
+}
+
+/* Details/summary markers in mauve */
+summary {
+  color: #cba6f7;
+}
+
+summary:hover {
+  color: #b4befe;
+}
